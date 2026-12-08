@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" font-family="system-ui,Segoe UI,Arial,sans-serif">
+<title>Sheet-to-Article demo: a row goes from Queued to Running to Done</title>
+<style>
+.a{opacity:0;animation-duration:12s;animation-iteration-count:infinite}
+.q{animation-name:q}.r{animation-name:r}.d{animation-name:d}.n{animation-name:n}
+@keyframes q{0%,24%{opacity:1}26%,100%{opacity:0}}
+@keyframes r{0%,24%{opacity:0}26%,64%{opacity:1}66%,100%{opacity:0}}
+@keyframes d{0%,64%{opacity:0}66%,96%{opacity:1}98%,100%{opacity:0}}
+@keyframes n{0%,66%{opacity:0}70%,96%{opacity:1}98%,100%{opacity:0}}
+.cap{font-size:15px;fill:#334155}
+</style>
+<rect width="900" height="380" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+<rect width="900" height="40" rx="12" fill="#e2e8f0"/><rect y="28" width="900" height="12" fill="#e2e8f0"/>
+<circle cx="22" cy="20" r="6" fill="#f87171"/><circle cx="42" cy="20" r="6" fill="#fbbf24"/><circle cx="62" cy="20" r="6" fill="#4ade80"/>
+<text x="90" y="25" font-size="14" fill="#475569">Content Requests (Google Sheet)</text>
+<g font-size="13" font-weight="600" fill="#0f172a">
+<rect x="20" y="60" width="860" height="34" fill="#dbeafe"/>
+<text x="30" y="82">Topic</text><text x="250" y="82">Primary keyword</text><text x="410" y="82">Status</text><text x="560" y="82">Final title</text><text x="760" y="82">Output document</text>
+</g>
+<rect x="20" y="94" width="860" height="40" fill="#fff" stroke="#e2e8f0"/>
+<g font-size="13" fill="#0f172a">
+<text x="30" y="119">Rajasthan in winter</text><text x="250" y="119">rajasthan winter trip</text>
+<g class="a q"><rect x="404" y="102" width="90" height="24" rx="12" fill="#e2e8f0"/><text x="419" y="119">Queued</text></g>
+<g class="a r"><rect x="404" y="102" width="90" height="24" rx="12" fill="#fde68a"/><text x="417" y="119">Running</text></g>
+<g class="a d"><rect x="404" y="102" width="90" height="24" rx="12" fill="#bbf7d0"/><text x="426" y="119">Done</text></g>
+<g class="a n"><text x="560" y="119">Rajasthan in winter: a first-timer's route</text><text x="760" y="119" fill="#2563eb" text-decoration="underline">Open Google Doc</text></g>
+</g>
+<g class="a q"><text class="cap" x="450" y="200" text-anchor="middle">1. Add a row and set Status to Queued</text></g>
+<g class="a r"><text class="cap" x="450" y="200" text-anchor="middle">2. Walk away. Claude researches, writes and fact-checks (20 to 90 min)</text></g>
+<g class="a d"><text class="cap" x="450" y="200" text-anchor="middle">3. Done: the article is in Drive and the links are in the row</text></g>
+<g font-size="13" fill="#64748b">
+<g class="a r"><text x="30" y="250">Runner notes: Started 09:02 · attempt 1/3 · usage limit? it waits and resumes by itself</text>
+<text x="30" y="276">If a run fails, Claude Code reads the logs, fixes the cause and reruns (self-heal)</text></g>
+<g class="a d"><text x="30" y="250">Runner notes: Done 09:41 · attempts 1</text>
+<text x="30" y="276">Open items for the reviewer, SEO report and sources are in the package zip</text></g>
+</g>
+<text x="450" y="350" font-size="13" text-anchor="middle" fill="#94a3b8">Sheet-to-Article: nothing is published automatically, a person reviews every article</text>
+</svg>

@@ -1,3 +1,5 @@
+> The README already uses the animated `docs/demo.svg`. A real recording is optional.
+
 # README demo GIF: brief
 
 Record one 20 to 30 second screen capture, 1280x720, under 8 MB, no sound. Save as `docs/demo.gif` and put `![demo](docs/demo.gif)` under the README title.

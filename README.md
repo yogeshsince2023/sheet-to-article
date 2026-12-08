@@ -6,6 +6,8 @@ Sheet-to-Article is a hands-off content automation for **Windows, macOS and Linu
 
 > Nothing is ever published to a website. A person reviews every article.
 
+![Sheet-to-Article demo: a row goes from Queued to Running to Done](docs/demo.svg)
+
 `claude` · `google-sheets` · `google-drive` · `content-automation` · `seo` · `blog-automation` · `ai-writing`
 
 ---
