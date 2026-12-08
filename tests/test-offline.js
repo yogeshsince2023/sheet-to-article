@@ -112,7 +112,13 @@ function setPlan(actions) {
   for (const ext of ['.count', '.calls']) if (fs.existsSync(PLAN + ext)) fs.unlinkSync(PLAN + ext);
 }
 const calls = () => (fs.existsSync(PLAN + '.calls') ? fs.readFileSync(PLAN + '.calls', 'utf8').trim().split('\n').filter(Boolean).map(JSON.parse) : []);
-function freshHome() { fs.rmSync(path.join(HOME, 'runs'), { recursive: true, force: true, maxRetries: 10, retryDelay: 300 }); }
+function freshHome() {
+  // On Windows a just-killed child can hold its working folder for a moment: retry, then carry on.
+  for (let i = 0; i < 20; i++) {
+    try { fs.rmSync(path.join(HOME, 'runs'), { recursive: true, force: true }); return; } catch (e) { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 500); }
+  }
+  console.log('WARN  could not clear runs/ (a process still holds it)');
+}
 const grid0 = (...rows) => [HEAD.slice(), HEAD.map(() => 'hint'), ...rows];
 const get = (grid, rowNo, h) => (grid[rowNo - 1] || [])[C(h)] || '';
 
