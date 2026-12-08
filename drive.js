@@ -26,12 +26,17 @@ class Drive {
 
   // filePath is read fresh on every retry (a stream cannot be reused).
   async upload(filePath, name, mimeType, convertTo) {
-    const r = await this.call('upload ' + name, () => this.api.files.create({
-      requestBody: { name, parents: [this.cfg.driveFolderId], ...(convertTo ? { mimeType: convertTo } : {}) },
-      media: { mimeType, body: fs.createReadStream(filePath) },
-      fields: 'id,webViewLink',
-      supportsAllDrives: true,
-    }));
+    const r = await this.call('upload ' + name, async () => {
+      const body = fs.createReadStream(filePath);
+      try {
+        return await this.api.files.create({
+          requestBody: { name, parents: [this.cfg.driveFolderId], ...(convertTo ? { mimeType: convertTo } : {}) },
+          media: { mimeType, body },
+          fields: 'id,webViewLink',
+          supportsAllDrives: true,
+        });
+      } finally { body.destroy(); } // a failed try must not keep the file open (locks it on Windows)
+    });
     return { id: r.data.id, link: r.data.webViewLink };
   }
 

@@ -85,7 +85,7 @@ function fakeDrive(hooks = {}) {
     filesApi: {
       async create({ requestBody, media }) {
         if (hooks.failUploads && hooks.failUploads-- > 0) { const e = new Error('ECONNRESET'); e.code = 'ECONNRESET'; throw e; }
-        await new Promise((r) => { media.body.on('data', () => {}); media.body.on('close', r); });
+        await new Promise((r) => { media.body.on('data', () => {}); media.body.on('end', r); });
         n++;
         files.push(requestBody);
         return { data: { id: 'f' + n, webViewLink: 'https://drive.google.com/file/d/f' + n + (requestBody.mimeType ? '/doc' : '/zip') } };
