@@ -1,0 +1,24 @@
+{
+  "name": "sheet-to-article",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Fill a Google Sheet row, get a fact-checked article in Google Drive. Claude-powered content automation, hands-off.",
+  "main": "runner.js",
+  "scripts": {
+    "start": "node runner.js",
+    "check": "node runner.js --check",
+    "login": "node runner.js --login",
+    "test": "node tests/test-offline.js && node tests/test-excel.js",
+    "service": "node install-service.js",
+    "handover": "node make-handover.js",
+    "demo": "cd demo && run-demo.bat"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "exceljs": "^4.4.0",
+    "googleapis": "^144.0.0"
+  }
+}
