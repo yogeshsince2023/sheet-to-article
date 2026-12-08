@@ -2,6 +2,7 @@
   "name": "sheet-to-article",
   "version": "1.0.0",
   "private": false,
+  "license": "MIT",
   "description": "Fill a Google Sheet row, get a fact-checked article in Google Drive. Claude-powered content automation, hands-off.",
   "main": "runner.js",
   "scripts": {

@@ -59,6 +59,17 @@ HEAL_MAX_PER_ROW=2     # heal runs per row
 
 ---
 
+## Before you start: cost, terms, defaults
+
+- **Claude usage.** It needs a Claude Pro or Max plan. One article runs 20 to 90 minutes and uses a large share of your usage limit. When the limit is hit, rows wait and resume by themselves.
+- **Terms.** Check Anthropic's usage terms for running Claude Code unattended on your plan before you leave it running 24/7.
+- **Drafts, not facts.** Every article needs a human review. The software is provided as is, with no warranty on accuracy (see [LICENSE](LICENSE)).
+- **Travel-flavoured defaults.** Page types (Blog, Landing, Tour, Destination, Attraction) and the writing style are written for travel and SEO content. Edit `skill/SKILL.md` and `skill/config/configuration.json` for another niche.
+- **Region defaults.** `googleCountry` is `in` and `transcriptLanguages` is `en,hi` in `skill/config/configuration.json`. Change them for your market.
+- **YouTube.** Some videos have no transcript. The optional `SUPADATA_API_KEY` helps.
+
+---
+
 ## Quick start (about 1 hour)
 
 **You need**
@@ -210,4 +221,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). CI runs the tests on Windows, macOS and 
 
 ## License
 
-Add a `LICENSE` file before publishing (MIT is a common choice).
+Open source under the [MIT License](LICENSE).
