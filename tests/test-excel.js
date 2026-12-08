@@ -35,7 +35,7 @@ const check = (name, cond, extra) => { cond ? pass++ : fail++; console.log((cond
   check('ART-001 title/meta/content written', a.get('finalTitle').startsWith('Article: Rajasthan') && a.get('metaDescription') && a.get('content').startsWith('# '));
   check('ART-001 notes mention the limit wait', /limit waits 1/.test(a.get('notes')), a.get('notes'));
   const link = await raw(BOOK, a.rowNumber, data.map.outputDoc);
-  check('ART-001 output document is a file link to a .docx', !!(link && /^[A-Z]:\\.*\.docx$/i.test(link.hyperlink) && fs.existsSync(link.hyperlink)), JSON.stringify(link));
+  check('ART-001 output document is a file link to a .docx', !!(link && path.isAbsolute(link.hyperlink) && /\.docx$/i.test(link.hyperlink) && fs.existsSync(link.hyperlink)), JSON.stringify(link));
   check('docx and zip copied to the output folder', fs.readdirSync(path.join(HOME, 'output')).filter((f) => /^ART-001 – .*\.(docx|zip)$/.test(f)).length === 2, fs.readdirSync(path.join(HOME, 'output')).join(', '));
   const f = await raw(BOOK, a.rowNumber, data.map.wordCount);
   check('Word count formula kept', !!(f && /LEN\(TRIM/.test(f.formula || f.sharedFormula || '')), JSON.stringify(f));
@@ -44,7 +44,7 @@ const check = (name, cond, extra) => { cond ? pass++ : fail++; console.log((cond
   check('ART-004 Error: Tour missing Inclusions', row('ART-004').get('status') === 'Error' && /missing Inclusions/.test(row('ART-004').get('notes')));
   check('status dropdown still on the rows', !!(await sheet.statusOptions(data.map)));
   console.log('\n' + pass + ' passed, ' + fail + ' failed');
-  fs.rmSync(HOME, { recursive: true, force: true });
+  fs.rmSync(HOME, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
   process.exitCode = fail ? 1 : 0;
 })();
 

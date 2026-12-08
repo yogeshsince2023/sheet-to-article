@@ -112,7 +112,7 @@ function setPlan(actions) {
   for (const ext of ['.count', '.calls']) if (fs.existsSync(PLAN + ext)) fs.unlinkSync(PLAN + ext);
 }
 const calls = () => (fs.existsSync(PLAN + '.calls') ? fs.readFileSync(PLAN + '.calls', 'utf8').trim().split('\n').filter(Boolean).map(JSON.parse) : []);
-function freshHome() { fs.rmSync(path.join(HOME, 'runs'), { recursive: true, force: true }); }
+function freshHome() { fs.rmSync(path.join(HOME, 'runs'), { recursive: true, force: true, maxRetries: 10, retryDelay: 300 }); }
 const grid0 = (...rows) => [HEAD.slice(), HEAD.map(() => 'hint'), ...rows];
 const get = (grid, rowNo, h) => (grid[rowNo - 1] || [])[C(h)] || '';
 
@@ -356,6 +356,6 @@ function ok(c, what) { if (!c) throw new Error(what); }
   });
 
   console.log('\n' + pass + ' passed, ' + fail + ' failed');
-  fs.rmSync(HOME, { recursive: true, force: true });
+  fs.rmSync(HOME, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
   process.exitCode = fail ? 1 : 0;
 })();
