@@ -76,7 +76,7 @@ HEAL_MAX_PER_ROW=2     # heal runs per row
 **Windows**
 
 ```powershell
-git clone https://github.com/YOUR-USER/sheet-to-article.git C:\SheetToArticle
+git clone https://github.com/yogeshsince2023/sheet-to-article.git C:\SheetToArticle
 cd C:\SheetToArticle
 # put credentials.json in this folder, then:
 .\setup.bat
@@ -85,7 +85,7 @@ cd C:\SheetToArticle
 **macOS / Linux**
 
 ```bash
-git clone https://github.com/YOUR-USER/sheet-to-article.git ~/sheet-to-article
+git clone https://github.com/yogeshsince2023/sheet-to-article.git ~/sheet-to-article
 cd ~/sheet-to-article
 # put credentials.json in this folder, then:
 ./setup.sh
