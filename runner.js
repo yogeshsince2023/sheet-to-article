@@ -111,6 +111,16 @@ function findPackage(runDir) {
   return { result, zip: pref };
 }
 
+// Windows virus scanners can lock a just-written file for a moment: retry a few times.
+function writeRetry(file, data) {
+  for (let i = 0; ; i++) {
+    try { return fs.writeFileSync(file, data); } catch (e) {
+      if (i >= 8 || !/^(EPERM|EBUSY)$/.test(e.code)) throw e;
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 500);
+    }
+  }
+}
+
 // Reads what the sheet needs from the package (result.json first, then files in the zip).
 function readPackage(pkg, runDir) {
   const zip = new AdmZip(pkg.zip);
@@ -123,7 +133,7 @@ function readPackage(pkg, runDir) {
   const h1 = (md.match(/^#\s+(.+)$/m) || [])[1] || '';
   const docxEntry = zip.getEntry('content.docx');
   let docxPath = null;
-  if (docxEntry) { docxPath = path.join(runDir, 'content.docx'); fs.writeFileSync(docxPath, docxEntry.getData()); }
+  if (docxEntry) { docxPath = path.join(runDir, 'content.docx'); writeRetry(docxPath, docxEntry.getData()); }
   const tasks = cms.publicationTasks || [];
   return {
     status: pkg.result.status || cms.status || '',
